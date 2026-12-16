@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zénith — L'énergie solaire, calculée au watt près</title>
+<meta name="description" content="Zénith : simulateur de toiture solaire au glisser-déposer, course du soleil en direct, ombres portées, flux d'énergie maison / batterie / réseau, devis instantané, chantiers et suivi du parc photovoltaïque.">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ffb627'/%3E%3Cg stroke='%23ffb627' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('zenith-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#accueil" aria-label="Zénith, accueil">
+    <svg viewBox="0 0 40 40" aria-hidden="true" class="logo"><circle cx="20" cy="20" r="8"/><g class="rays"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></svg>
+    <span>Zénith</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="#simulateur">Simulateur</a>
+    <a href="#devis">Devis</a>
+    <a href="#chantiers">Chantiers</a>
+    <a href="#parc">Parc</a>
+    <a href="#chiffres">Chiffres</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Passer au thème clair">
+      <svg viewBox="0 0 24 24" class="i-moon" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg viewBox="0 0 24 24" class="i-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
+    <button class="icon-btn burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================ ACCUEIL ============================ -->
+<section class="hero" id="accueil">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Installateur photovoltaïque · Tunis, Sousse, Sfax</p>
+      <h1>Le soleil, <em>calculé au watt près.</em></h1>
+      <p class="lead">Posez vos panneaux sur le toit, faites courir le soleil d'heure en heure et regardez l'énergie circuler entre la maison, la batterie et le réseau. Zénith chiffre tout en direct.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#simulateur">Simuler mon toit</a>
+        <a class="btn ghost" href="#devis">Obtenir un devis</a>
+      </div>
+    </div>
+    <dl class="kpis">
+      <div class="kpi"><dt>Centrales suivies</dt><dd id="kpiSites">0</dd></div>
+      <div class="kpi"><dt>Puissance du parc</dt><dd><span id="kpiPower">0</span><small> kW</small></dd></div>
+      <div class="kpi"><dt>Chantiers en cours</dt><dd id="kpiJobs">0</dd></div>
+      <div class="kpi"><dt>CO₂ évité / an</dt><dd><span id="kpiCo2">0</span><small> t</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================ SIMULATEUR ============================ -->
+<section class="sec" id="simulateur" aria-labelledby="simTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag">01 · Simulateur</p>
+      <h2 id="simTitle">Composez votre toit, le soleil fait le reste.</h2>
+      <p>Glissez les panneaux sur la toiture (ou touchez une case). La cheminée projette son ombre selon l'heure : un panneau à l'ombre produit cinq fois moins.</p>
+    </header>
+
+    <div class="sim">
+      <div class="scene-card card">
+        <div class="scene-top">
+          <div class="clock"><span class="clock-l">Heure</span><strong id="clockTxt">12:00</strong><span id="sunTxt" class="muted">Soleil à 38°</span></div>
+          <div class="live"><span class="clock-l">Production instantanée</span><strong><span id="liveKw">0,00</span> kW</strong></div>
+        </div>
+        <svg id="scene" viewBox="0 0 800 470" role="img" aria-label="Maison, toiture solaire et course du soleil">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop id="sky1" offset="0" stop-color="#2f6fd6"/>
+              <stop id="sky2" offset="1" stop-color="#9cc7ff"/>
+            </linearGradient>
+            <radialGradient id="sunG"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#ffd14a"/><stop offset="1" stop-color="#ffb627" stop-opacity="0"/></radialGradient>
+            <linearGradient id="panelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c4a8a"/><stop offset="1" stop-color="#0f1f45"/></linearGradient>
+            <linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9573a"/><stop offset="1" stop-color="#8c3c27"/></linearGradient>
+            <linearGradient id="groundG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e8f4e"/><stop offset="1" stop-color="#4c6a35"/></linearGradient>
+            <clipPath id="roofClip"><polygon points="170,150 630,150 690,300 110,300"/></clipPath>
+          </defs>
+          <rect width="800" height="470" fill="url(#skyG)"/>
+          <g id="stars"></g>
+          <path id="sunArc" d="" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="4 7"/>
+          <g id="sun"><circle r="70" fill="url(#sunG)" class="halo"/><circle r="22" fill="#fff3c4"/></g>
+          <g id="clouds" opacity=".9">
+            <g class="cloud c1"><ellipse cx="0" cy="0" rx="46" ry="15"/><ellipse cx="-20" cy="-10" rx="24" ry="17"/><ellipse cx="14" cy="-12" rx="26" ry="19"/></g>
+            <g class="cloud c2"><ellipse cx="0" cy="0" rx="36" ry="12"/><ellipse cx="-12" cy="-9" rx="18" ry="13"/><ellipse cx="12" cy="-8" rx="20" ry="14"/></g>
+          </g>
+          <rect y="392" width="800" height="78" fill="url(#groundG)"/>
+          <!-- maison -->
+          <g id="house">
+            <rect x="140" y="300" width="520" height="100" fill="#efe6d6"/>
+            <rect x="140" y="300" width="520" height="12" fill="rgba(0,0,0,.12)"/>
+            <rect x="200" y="325" width="70" height="52" rx="3" class="win"/>
+            <rect x="300" y="325" width="70" height="52" rx="3" class="win"/>
+            <rect x="430" y="330" width="50" height="70" rx="3" fill="#7a4a2c"/>
+            <rect x="520" y="325" width="90" height="52" rx="3" class="win"/>
+            <polygon points="170,150 630,150 690,300 110,300" fill="url(#roofG)"/>
+            <polygon points="170,150 630,150 640,162 160,162" fill="rgba(0,0,0,.18)"/>
+            <g clip-path="url(#roofClip)"><polygon id="shadow" points="" fill="rgba(10,10,30,.45)"/></g>
+            <g id="cells"></g>
+            <g id="chimney"><polygon points="" id="chimneyPoly" fill="#a5452c"/><polygon points="" id="chimneyTop" fill="#6d2c1b"/></g>
+            <g id="glints"></g>
+          </g>
+          <!-- onduleur + batterie -->
+          <g id="kit" transform="translate(690 318)">
+            <rect width="44" height="60" rx="6" fill="#e9edf5" stroke="#9aa6bd"/>
+            <rect x="8" y="10" width="28" height="40" rx="3" fill="#1c2638"/>
+            <rect id="battFill" x="10" y="48" width="24" height="0" rx="2" fill="#38d39f"/>
+          </g>
+        </svg>
+
+        <div class="tray" id="tray">
+          <div class="token" id="token" tabindex="0" role="button" aria-label="Panneau à glisser sur le toit" aria-describedby="trayHelp">
+            <span class="pv"></span><span class="pv"></span>
+          </div>
+          <p id="trayHelp" class="tray-txt"><strong>Panneau 425 Wc</strong><br><span class="muted">Glissez-le sur le toit · <span id="leftTxt">20</span> places libres</span></p>
+          <div class="tray-btns">
+            <button class="btn small ghost" id="fillBtn">Remplir le toit</button>
+            <button class="btn small ghost" id="clearBtn">Vider</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctrl-card card">
+        <div class="field">
+          <label for="hour">Heure de la journée <output id="hourOut">12:00</output></label>
+          <input type="range" id="hour" min="5" max="20" step="0.25" value="12">
+          <button class="btn small primary play" id="playBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Jouer la journée</span></button>
+        </div>
+        <div class="field">
+          <label for="month">Mois</label>
+          <select id="month">
+            <option value="0">Janvier</option><option value="1">Février</option><option value="2">Mars</option><option value="3">Avril</option><option value="4">Mai</option><option value="5">Juin</option><option value="6">Juillet</option><option value="7">Août</option><option value="8">Septembre</option><option value="9">Octobre</option><option value="10">Novembre</option><option value="11">Décembre</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="lbl" id="orientLbl">Orientation du toit</span>
+          <div class="seg" role="radiogroup" aria-labelledby="orientLbl" id="orient">
+            <button role="radio" data-az="-90">Est</button><button role="radio" data-az="-45">Sud-Est</button><button role="radio" data-az="0">Sud</button><button role="radio" data-az="45">Sud-Ouest</button><button role="radio" data-az="90">Ouest</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tilt">Inclinaison <output id="tiltOut">30°</output></label>
+          <input type="range" id="tilt" min="0" max="60" step="5" value="30">
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="battery" checked> <span>Batterie 10 kWh</span></label>
+        </div>
+
+        <dl class="results">
+          <div><dt>Puissance installée</dt><dd><span id="rKwc">0,00</span> kWc</dd></div>
+          <div><dt>Production annuelle</dt><dd><span id="rYear">0</span> kWh</dd></div>
+          <div><dt>Économies / an</dt><dd><span id="rSave">0</span> DT</dd></div>
+          <div><dt>Retour sur investissement</dt><dd id="rRoi">—</dd></div>
+          <div><dt>Autoconsommation</dt><dd><span id="rSelf">0</span> %</dd></div>
+          <div><dt>CO₂ évité</dt><dd><span id="rCo2">0</span> kg/an</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="sim2">
+      <div class="card flow-card">
+        <h3>Flux d'énergie en direct</h3>
+        <svg id="flow" viewBox="0 0 420 310" role="img" aria-label="Flux d'énergie entre panneaux, maison, batterie et réseau">
+          <path id="fSolHouse" class="fl" d="M210 70 L210 150"/>
+          <path id="fSolBatt" class="fl" d="M210 70 C 150 90, 110 150, 90 210"/>
+          <path id="fSolGrid" class="fl" d="M210 70 C 270 90, 310 150, 330 210"/>
+          <path id="fBattHouse" class="fl" d="M90 210 C 130 200, 170 190, 200 170"/>
+          <path id="fGridHouse" class="fl" d="M330 210 C 290 200, 250 190, 220 170"/>
+          <g class="node" transform="translate(210 46)"><circle r="30"/><text y="5">☀</text></g>
+          <g class="node" transform="translate(210 172)"><circle r="30"/><text y="6">⌂</text></g>
+          <g class="node" transform="translate(84 232)"><circle r="30"/><text y="5">▮</text></g>
+          <g class="node" transform="translate(336 232)"><circle r="30"/><text y="5">⚡</text></g>
+          <text class="nl" x="250" y="40">Panneaux</text><text class="nv" x="250" y="60" id="nSol">0 kW</text>
+          <text class="nl" x="250" y="168">Maison</text><text class="nv" x="250" y="188" id="nHouse">0 kW</text>
+          <text class="nl" x="84" y="282" text-anchor="middle">Batterie</text><text class="nv" x="84" y="302" text-anchor="middle" id="nBatt">0 %</text>
+          <text class="nl" x="336" y="282" text-anchor="middle">Réseau</text><text class="nv" x="336" y="302" text-anchor="middle" id="nGrid">0 kW</text>
+        </svg>
+        <p class="flow-txt" id="flowTxt" aria-live="polite">—</p>
+      </div>
+      <div class="card day-card">
+        <div class="day-head"><h3>Journée type</h3><p class="muted"><span class="lg sol"></span>Production <span class="lg load"></span>Consommation</p></div>
+        <svg id="dayChart" viewBox="0 0 560 260" role="img" aria-label="Courbe de production et de consommation sur la journée"></svg>
+        <p class="muted small">Touchez la courbe pour changer l'heure. Énergie du jour : <strong id="dayKwh">0</strong> kWh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DEVIS ============================ -->
+<section class="sec alt" id="devis" aria-labelledby="devisTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag">02 · Devis</p>
+      <h2 id="devisTitle">Votre facture STEG devient un projet chiffré.</h2>
+      <p>Indiquez votre gouvernorat et votre facture : Zénith dimensionne l'installation, calcule l'aide et le retour sur investissement.</p>
+    </header>
+    <div class="devis">
+      <form class="card form" id="devisForm" novalidate>
+        <div class="row2">
+          <div class="field"><label for="dName">Nom complet</label><input id="dName" autocomplete="name" placeholder="Ex. Sarra Ben Amor"></div>
+          <div class="field"><label for="dPhone">Téléphone</label><input id="dPhone" inputmode="tel" autocomplete="tel" placeholder="Ex. 22 345 678"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="dGov">Gouvernorat</label>
+            <select id="dGov"></select></div>
+          <div class="field"><label for="dType">Type de bâtiment</label>
+            <select id="dType"><option value="maison">Maison individuelle</option><option value="pro">Local professionnel</option><option value="ferme">Exploitation agricole</option></select></div>
+        </div>
+        <div class="field">
+          <label for="dBill">Facture STEG tous les 2 mois <output id="dBillOut">180 DT</output></label>
+          <input type="range" id="dBill" min="40" max="900" step="10" value="180">
+        </div>
+        <div class="field"><label class="check"><input type="checkbox" id="dBatt"> <span>Ajouter une batterie 10 kWh (+4 900 DT)</span></label></div>
+        <p class="err" id="dErr" role="alert"></p>
+        <div class="form-btns">
+          <button type="button" class="btn ghost" id="toRoof">Voir sur mon toit</button>
+          <button type="submit" class="btn primary" id="dSubmit">Demander l'étude</button>
+        </div>
+      </form>
+      <aside class="card quote" aria-live="polite">
+        <p class="q-kicker">Installation conseillée</p>
+        <p class="q-big"><span id="qKwc">0,00</span> <small>kWc</small></p>
+        <p class="muted"><span id="qPanels">0</span> panneaux · <span id="qYear">0</span> kWh/an · couvre <span id="qCover">0</span> % de vos besoins</p>
+        <ul class="q-lines">
+          <li><span>Matériel et pose</span><b id="qHt">0 DT</b></li>
+          <li><span>Batterie</span><b id="qBatt">—</b></li>
+          <li><span>Aide de l'État (démo, 20 %)</span><b id="qAid" class="good">0 DT</b></li>
+          <li><span>TVA 7 %</span><b id="qTva">0 DT</b></li>
+          <li class="tot"><span>Total TTC</span><b id="qTotal">0 DT</b></li>
+        </ul>
+        <div class="roi">
+          <div class="roi-bar"><span id="roiFill"></span></div>
+          <p><strong id="qRoi">—</strong> <span class="muted">pour rentabiliser, puis <strong id="qSave">0 DT</strong> d'économies par an</span></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CHANTIERS ============================ -->
+<section class="sec" id="chantiers" aria-labelledby="chTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag">03 · Chantiers</p>
+      <h2 id="chTitle">De l'étude à la mise en service.</h2>
+      <p>Glissez un chantier d'une étape à l'autre (souris, appui au doigt, flèches du clavier). Trois équipes de pose seulement : quand elles sont toutes prises, le chantier attend.</p>
+    </header>
+    <div class="crews" id="crews" aria-label="Équipes de pose"></div>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<!-- ============================ PARC ============================ -->
+<section class="sec alt" id="parc" aria-labelledby="parcTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag">04 · Parc en direct</p>
+      <h2 id="parcTitle">Chaque centrale, minute par minute.</h2>
+      <p>Les installations mises en service produisent à l'heure du simulateur : <strong id="parcHour">12:00</strong>, <span id="parcMonth">juin</span>.</p>
+    </header>
+    <div class="parc-top">
+      <div class="field search"><label for="parcSearch">Rechercher un client ou une ville</label><input id="parcSearch" placeholder="Ex. Sfax"></div>
+      <p class="parc-total">Parc : <strong id="parcKw">0</strong> kW maintenant · <strong id="parcDay">0</strong> kWh aujourd'hui</p>
+    </div>
+    <div class="parc" id="parcList"></div>
+    <p class="empty" id="parcEmpty" hidden>Aucune centrale ne correspond.</p>
+  </div>
+</section>
+
+<!-- ============================ CHIFFRES ============================ -->
+<section class="sec" id="chiffres" aria-labelledby="statTitle">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag">05 · Chiffres</p>
+      <h2 id="statTitle">Le parc Zénith en un coup d'œil.</h2>
+    </header>
+    <div class="stats">
+      <div class="card chart-card">
+        <h3>Production mensuelle du parc (MWh)</h3>
+        <div class="bars" id="monthBars" role="list"></div>
+        <div class="tip" id="tip" role="status"></div>
+      </div>
+      <div class="card">
+        <h3>Puissance par gouvernorat</h3>
+        <svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Répartition de la puissance installée par gouvernorat"></svg>
+        <ul class="legend" id="donutLegend"></ul>
+      </div>
+      <div class="card tiles">
+        <div class="tile"><span class="muted">Note clients</span><strong>4,9<small>/5</small></strong></div>
+        <div class="tile"><span class="muted">Délai moyen de pose</span><strong>3<small> jours</small></strong></div>
+        <div class="tile"><span class="muted">Disponibilité du parc</span><strong>99,6<small> %</small></strong></div>
+        <button class="btn small ghost" id="resetBtn">Réinitialiser la démo</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>Zénith</strong> — projet vitrine, données fictives.</p>
+    <p>Conçu et développé par <strong>Rayen Ayed</strong> · @rayen_ayed_ranos</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-sun" aria-hidden="true"></div>
+    <h3 id="mTitle">Étude enregistrée</h3>
+    <p id="mBody"></p>
+    <button class="btn primary" id="mClose">Parfait</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
